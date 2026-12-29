@@ -19,7 +19,7 @@ const urls = [...(await get(`${SHOP}/sitemap.xml`)).matchAll(/<loc>([^<]+)<\/loc
 const list = (rows) => `<ul class="games">${rows.map((g) => `<li><a href="${SHOP}${g.href}">${g.name}</a></li>`).join("")}</ul>`;
 // the English page links the English twins, by the title they carry
 const en = [];
-for (const u of urls.filter((x) => /^\/spiele\/[a-z0-9-]+\/en\/$/.test(x))) en.push({ href: u, name: (await get(SHOP + u)).match(/<h1[^>]*>([^<]+)</)?.[1]?.trim() ?? u });
+for (const u of urls.filter((x) => /^\/spiele\/[a-z0-9-]+\/en\/$/.test(x))) en.push({ href: u, name: (await get(SHOP + u)).match(/<h1[^>]*>(?:<img[^>]*>)?([^<]+)</)?.[1]?.trim() ?? u });
 if (urls.includes("/pinochle")) en.push({ href: "/pinochle", name: "Pinochle" });
 en.sort((a, b) => a.name.localeCompare(b.name, "en"));
 
