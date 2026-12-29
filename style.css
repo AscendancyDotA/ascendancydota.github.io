@@ -39,3 +39,5 @@ footer a{color:var(--mut)}
 .todo{background:var(--todo);padding:0 .25rem;border-radius:4px}
 nav a{white-space:nowrap}
 @media (max-width:560px){nav a:not(:last-child){display:none}}
+.games{list-style:none;margin:0;padding:0;columns:3 11rem;column-gap:1.4rem}
+.games a{display:block;padding:.32rem 0}

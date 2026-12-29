@@ -1,0 +1,23 @@
+# The list of games on the start pages follows the Wirtshaus by itself (spiele.mjs)
+name: Spieleliste
+on:
+  schedule:
+    - cron: "20 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node spiele.mjs
+        env:
+          TELL: "1"
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name "Binokel Dev"
+          git config user.email "dev@binokel.local"
+          git commit -qam "Spieleliste aktualisiert"
+          git push -q
